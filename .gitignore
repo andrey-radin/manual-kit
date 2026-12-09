@@ -1,0 +1,18 @@
+# manual-kit
+
+Зависимости и результаты прогонов
+node_modules/
+dist/
+
+# Данные проектов (результаты, секреты)
+projects/*/config.json
+projects/*/screenshots/
+projects/*/output/
+projects/*/failures/
+projects/*/*.webm
+projects/*/*.mp4
+
+# Служебное
+*.log
+.DS_Store
+Thumbs.db

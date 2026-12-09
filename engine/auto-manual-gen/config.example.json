@@ -1,0 +1,8 @@
+{
+  "app": {
+    "mode": "web",
+    "web": {
+      "url": "http://localhost:5173"
+    }
+  }
+}

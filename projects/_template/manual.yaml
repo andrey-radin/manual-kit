@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../../engine/auto-manual-gen/packages/auto-manual-gen/schema/v1/manual.json
+#
+# Шаблон ручного проекта. Скопировать в projects/<name>/ и заполнить.
+# Все пути — от каталога manual.yaml.
+
+profile: my-admin
+
+title:
+  ru: Руководство пользователя — <название системы>
+version: '0.1.0'
+
+locales: [ru]
+
+bootstrap:
+  viewport: { width: 1440, height: 900, deviceScaleFactor: 2 }
+  # ready: admin-layout        # testid/селектор «мы внутри» — сигнал начала шагов
+  disableAnimations: true
+  clock: '2025-01-15T10:00:00'  # фиксированное время на скриншотах
+
+app:
+  mode: custom
+  custom:
+    driver: ../../drivers/session-login.mjs
+    loginUrl: https://stage.example.com/login
+    homeUrl: https://stage.example.com/admin
+    userSelector: 'input[name="login"]'
+    passSelector: 'input[name="password"]'
+    submitSelector: 'button[type="submit"]'
+    readySelector: null        # или '.admin-layout' — что появляется после входа
+  # Если testid в админке есть и логин не нужен:
+  # mode: web
+  # web:
+  #   url: https://stage.example.com/admin
+
+# Пути к шаблону docx и css (когда добавим ГОСТ-шаблон в templates/):
+# paths:
+#   template: ../../templates/reference.docx
+#   css: ../../templates/manual.css

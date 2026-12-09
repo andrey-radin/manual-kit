@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://ck642509.github.io/auto-manual-gen/schema/v1/manifest.json
+id: overview
+title: { zh-Hant: 介面總覽, en: Interface Overview }
+order: 10
+# 也做成 App 內導覽（Day 26）
+tour: true
+
+steps:
+  # 等骨架屏消失、清單出現才開始（Day 10）
+  - { action: waitFor, testid: camera-list-skeleton, state: detached }
+  - { action: waitFor, testid: camera-list }
+
+  - action: screenshot
+    name: overview-01
+    clip: { testid: app-root }
+    annotate:
+      - { key: stats, testid: overview-stats, legend: { zh-Hant: 系統概況, en: System Overview } }
+      - { key: cameras, testid: camera-panel, legend: { zh-Hant: 攝影機清單, en: Cameras } }
+      - { key: grid, testid: grid-panel, legend: { zh-Hant: 即時畫面區, en: Live View Area } }

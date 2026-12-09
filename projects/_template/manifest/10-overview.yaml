@@ -1,0 +1,9 @@
+# 10-overview — обзор и вход
+id: overview
+title:
+  ru: Вход в систему и обзор интерфейса
+order: 10
+steps:
+  - action: screenshot
+    name: overview-01
+    clip: { testid: admin-layout, padding: 12 }
